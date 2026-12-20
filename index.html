@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess (Satranç) — Privacy Policy / Gizlilik Politikası</title>
+<!-- Kaynak: sunucu kodu (sunucu/src/vt.rs, baglanti.rs, sinir.rs, merkez.rs), dağıtım dosyaları (sunucu/dagitim/) ve
+     sunucu/README.md "Yayın". Ayrıntı ve satır numaraları: ../play-formlari.md. -->
+<style>
+  :root { color-scheme: light dark; --zemin: #F4F7FA; --yuzey: #FFFFFF; --yazi: #34364C; --soluk: #6B6E85;
+          --cizgi: #DDE2EE; --vurgu: #6146EB; }
+  @media (prefers-color-scheme: dark) {
+    :root { --zemin: #181A24; --yuzey: #232534; --yazi: #ECEEF6; --soluk: #A3A7BD; --cizgi: #34374A; --vurgu: #A797FF; }
+  }
+  body { margin: 0; background: var(--zemin); color: var(--yazi);
+         font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 12px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 8px; color: var(--vurgu); }
+  p, ul { margin: 0 0 12px; }
+  ul { padding-left: 1.3em; }
+  li { margin-bottom: 4px; }
+  .meta { color: var(--soluk); font-size: 0.95rem; }
+  a { color: var(--vurgu); }
+  nav { margin-bottom: 28px; font-size: 0.95rem; }
+  hr { border: 0; border-top: 1px solid var(--cizgi); margin: 56px 0; }
+  .tablo { overflow-x: auto; margin: 0 0 16px; }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 0.93rem; background: var(--yuzey); }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border: 1px solid var(--cizgi); }
+  th { font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="#en">English</a> · <a href="#tr">Türkçe</a></nav>
+
+<section id="en" lang="en">
+<h1>Privacy Policy — Chess: Play Online &amp; Offline</h1>
+<p class="meta">
+App: Chess (on Turkish devices “Satranç”), package <span translate="no">com.zeynelgun.satranc</span><br>
+Developer: Zeynel Abidin Gün (sole proprietorship)<br>
+Contact: <a href="mailto:zeynelgun@gmail.com">zeynelgun@gmail.com</a><br>
+Last updated: 20 December 2026
+</p>
+
+<h2>In short</h2>
+<ul>
+  <li>There is no account, no sign-up, no ads, no analytics and no tracking.</li>
+  <li>Games against the computer, games with two players on one device and your game history stay on your device.</li>
+  <li>Only when you play online does the app talk to our game server. The server stores a random device ID, a
+      fingerprint (hash) of a random secret key, the nickname you chose and the moves and results of your online games;
+      if you block or report a player, that block or report. Online records are deleted after 12 months.</li>
+  <li>We do not sell or share this data, and we do not use it for advertising.</li>
+</ul>
+
+<h2>What stays on your device</h2>
+<p>Offline games, your settings, your game history (up to 200 finished games) and the random device ID and secret
+key described below are saved in the app’s private storage on your phone or tablet. Android’s own backup may copy
+this app data to your Google account if backup is turned on on your device; that copy is handled by Google and we
+cannot access it. The list of players you blocked is also kept on the device. Uninstalling the app or clearing its
+data deletes everything on the device. You can also delete single games in History.</p>
+
+<h2>What is sent when you play online</h2>
+<p>When you open “Play online”, the app connects to our server over an encrypted connection (WebSocket over TLS,
+<span translate="no">wss://satranc.finzora.ai</span>) and sends:</p>
+<ul>
+  <li><strong>A random device ID</strong>, created by the app the first time you play online. It is not your phone’s
+      hardware ID or advertising ID, and it is not linked to your name, email or Google account.</li>
+  <li><strong>A random secret key</strong>, created together with the device ID, so that nobody else can play under
+      your ID. The server never stores the key itself, only a SHA-256 fingerprint of it, and never writes the key to its logs.</li>
+  <li><strong>Your nickname</strong> (2–20 characters, chosen by you). Your opponent sees it. Please do not use your
+      real full name or any personal information as a nickname. Nicknames containing insults or obscene words are
+      refused, by the app and by the server, using a word list.</li>
+  <li><strong>Your game actions:</strong> moves, the time control you pick, room codes you create or enter, quick-match
+      requests, draw offers, resignations and rematch requests.</li>
+  <li><strong>Blocks and reports</strong>, only if you use them at the end of an online game: “Block player” tells
+      the server not to pair you with that player in quick match again; “Report” sends the game and a reason you pick
+      (offensive nickname, cheating or bad behaviour, something else).</li>
+</ul>
+<p>There is no chat. The app does not access your contacts, photos, location, microphone or camera.</p>
+
+<h2>What the server stores and for how long</h2>
+<div class="tablo"><table>
+<tr><th>Data</th><th>Where</th><th>How long</th></tr>
+<tr><td>Device ID, fingerprint of the secret key, current nickname, time first and last seen</td><td>Server database (player record)</td><td>Deleted automatically 12 months after you were last seen online (sooner if you ask)</td></tr>
+<tr><td>Games in progress: both device IDs and nicknames, time control, moves, clock state</td><td>Server database</td><td>Until the game ends; then moved to finished games</td></tr>
+<tr><td>Finished games: both device IDs and nicknames, time control, result, number of moves, the game record (PGN with nicknames and date), start and end time</td><td>Server database</td><td>Deleted automatically 12 months after the game (sooner if you ask)</td></tr>
+<tr><td>Blocks: your device ID, the blocked player’s device ID, time</td><td>Server database</td><td>Until you unblock the player (Settings → Blocked players) or one of you is deleted</td></tr>
+<tr><td>Reports: reporter’s and reported player’s device IDs, the reported player’s nickname in that game, game ID, reason, time</td><td>Server database</td><td>Deleted automatically after 12 months</td></tr>
+<tr><td>Room codes and the quick-match queue</td><td>Server memory only</td><td>A room disappears when the game starts, when you cancel it, after 15 minutes unused, or when the server restarts</td></tr>
+<tr><td>Copies of the database</td><td>Daily backup on the same server</td><td>7 days, then deleted automatically</td></tr>
+</table></div>
+
+<h2>Reports and nickname changes</h2>
+<p>Only the developer reads reports, on the server itself; there is no online admin panel. If a player is reported by
+three different players (since their last nickname change), the server automatically replaces their nickname with
+“Player” in Turkish (“Oyuncu”) plus four random digits, and the app tells them the next time they connect. They can
+then choose a new nickname that passes the filter. Reports are not shown to other players.</p>
+
+<h2>IP address and server logs</h2>
+<p>Like every internet service, the server sees the IP address your connection comes from. It uses it only in
+memory, to limit how many connections one address can open (protection against abuse); this information is removed
+from memory within about a minute after you disconnect. The IP address is not stored in the database.</p>
+<p>The server’s technical log (kept by the operating system for at most 7 days) records events such as “game started”
+or “connection refused” with the device IDs involved, and blocks and reports with the device IDs involved. When a connection is refused, only a shortened IP address is
+written (the last part removed, for example <span translate="no">203.0.113.x</span>). The web proxy in front of the
+server does not keep an access log for this service; if a technical error occurs, it may write an error entry that
+can include the IP address. These error entries go to a size-limited log that is overwritten automatically.</p>
+
+<h2>Service providers</h2>
+<ul>
+  <li><strong>Hostinger</strong> rents us the virtual server that runs the game server and its database.
+      (<a href="https://www.hostinger.com/legal/privacy-policy">Hostinger privacy policy</a>)</li>
+  <li><strong>Cloudflare</strong> carries the encrypted connection between the app and the server and protects the
+      server from attacks; it necessarily processes your IP address for this.
+      (<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>)</li>
+</ul>
+<p>We do not give your data to anyone else, except if required by law.</p>
+
+<h2>Sharing games</h2>
+<p>If you tap “Share” or “PGN file”, the app creates a picture of the board and the game record on your device and
+hands it to the app you pick in Android’s share menu. We do not receive anything in this case.</p>
+
+<h2>Deleting your data</h2>
+<ul>
+  <li>On your device: delete games in History, clear the app’s data or uninstall the app.</li>
+  <li>On the server: email <a href="mailto:zeynelgun@gmail.com">zeynelgun@gmail.com</a> with your nickname and,
+      if you can, the dates and opponents’ nicknames of your online games. We will delete the matching player record
+      and games within 30 days and tell you when it is done. Because there are no accounts and nicknames are not
+      unique, we may ask for details to find the right records.</li>
+</ul>
+
+<h2>Children</h2>
+<p>The app is intended for people aged 13 and over. It is not directed at children under 13, and we do not knowingly
+collect data from them. If you believe a child under 13 has played online, contact us and we will delete the data.</p>
+
+<h2>Security</h2>
+<p>All online traffic is encrypted. The server stores only a fingerprint of the secret key, runs with restricted
+permissions and is reachable only through Cloudflare.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the new version will be published on this page with a new date.</p>
+</section>
+
+<hr>
+
+<section id="tr" lang="tr">
+<h1>Gizlilik Politikası — Satranç: Arkadaşınla Oyna</h1>
+<p class="meta">
+Uygulama: Satranç (İngilizce cihazlarda “Chess”), paket <span translate="no">com.zeynelgun.satranc</span><br>
+Geliştirici: Zeynel Abidin Gün (şahıs işletmesi)<br>
+İletişim: <a href="mailto:zeynelgun@gmail.com">zeynelgun@gmail.com</a><br>
+Son güncelleme: 20 Aralık 2026
+</p>
+
+<h2>Kısaca</h2>
+<ul>
+  <li>Hesap, kayıt, reklam, analiz aracı ve izleme yoktur.</li>
+  <li>Bilgisayara karşı oyunlar, aynı cihazda iki kişilik oyunlar ve oyun geçmişin cihazında kalır.</li>
+  <li>Uygulama yalnız çevrimiçi oynarken oyun sunucumuza bağlanır. Sunucu rastgele bir cihaz kimliğini, rastgele bir
+      gizli anahtarın parmak izini (özetini), seçtiğin takma adı ve çevrimiçi oyunlarının hamleleriyle sonuçlarını;
+      bir oyuncuyu engeller ya da bildirirsen o engeli ya da bildirimi saklar. Çevrimiçi kayıtlar 12 ay sonra silinir.</li>
+  <li>Bu verileri satmayız, kimseyle paylaşmayız, reklam için kullanmayız.</li>
+</ul>
+
+<h2>Cihazında kalanlar</h2>
+<p>Çevrimdışı oyunlar, ayarların, oyun geçmişin (en çok 200 biten oyun) ve aşağıda anlatılan rastgele cihaz kimliği ile
+gizli anahtar, uygulamanın telefondaki ya da tabletteki özel alanında saklanır. Cihazında yedekleme açıksa Android’in
+kendi yedeklemesi bu verileri Google hesabına kopyalayabilir; o kopyayı Google tutar, biz erişemeyiz. Uygulamayı
+engellediğin oyuncuların listesi de cihazda tutulur. Uygulamayı kaldırmak ya da verilerini temizlemek cihazdaki her
+şeyi siler. Geçmiş ekranından tek tek oyun da silebilirsin.</p>
+
+<h2>Çevrimiçi oynarken gönderilenler</h2>
+<p>“Çevrimiçi oyna”yı açınca uygulama sunucumuza şifreli bir bağlantıyla (TLS üzerinden WebSocket,
+<span translate="no">wss://satranc.finzora.ai</span>) bağlanır ve şunları gönderir:</p>
+<ul>
+  <li><strong>Rastgele bir cihaz kimliği:</strong> uygulama ilk çevrimiçi oyunda kendisi üretir. Telefonunun donanım
+      kimliği ya da reklam kimliği değildir; adına, e-postana ya da Google hesabına bağlı değildir.</li>
+  <li><strong>Rastgele bir gizli anahtar:</strong> cihaz kimliğiyle birlikte üretilir, başkası senin kimliğinle
+      oynayamasın diye. Sunucu anahtarın kendisini hiçbir zaman saklamaz, yalnız SHA-256 parmak izini tutar; anahtarı
+      günlüğe de yazmaz.</li>
+  <li><strong>Takma adın</strong> (2–20 karakter, sen seçersin). Rakibin bunu görür. Takma ad olarak gerçek tam adını
+      ya da kişisel bir bilgini kullanmamanı rica ederiz. Hakaret ya da müstehcen söz içeren adları uygulama da sunucu
+      da bir kelime listesiyle reddeder.</li>
+  <li><strong>Oyun eylemlerin:</strong> hamleler, seçtiğin süre, kurduğun ya da yazdığın oda kodları, hızlı eşleşme
+      istekleri, beraberlik teklifleri, teslim ve rövanş istekleri.</li>
+  <li><strong>Engel ve bildirimler</strong>, yalnız çevrimiçi oyun sonunda kullanırsan: “Rakibi engelle” sunucuya o
+      oyuncuyla hızlı eşleşmede bir daha eşleştirmemesini söyler; “Bildir” oyunu ve seçtiğin nedeni (uygunsuz takma
+      ad, hile ya da kötü davranış, diğer) gönderir.</li>
+</ul>
+<p>Sohbet yoktur. Uygulama rehberine, fotoğraflarına, konumuna, mikrofona ya da kameraya erişmez.</p>
+
+<h2>Sunucuda ne, ne kadar süre tutulur</h2>
+<div class="tablo"><table>
+<tr><th>Veri</th><th>Nerede</th><th>Ne kadar</th></tr>
+<tr><td>Cihaz kimliği, gizli anahtarın parmak izi, güncel takma ad, ilk ve son görülme zamanı</td><td>Sunucu veritabanı (oyuncu kaydı)</td><td>Son çevrimiçi görülmenden 12 ay sonra kendiliğinden silinir (istersen daha önce)</td></tr>
+<tr><td>Süren oyunlar: iki tarafın cihaz kimliği ve takma adı, süre, hamleler, saat durumu</td><td>Sunucu veritabanı</td><td>Oyun bitene kadar; sonra biten oyunlara geçer</td></tr>
+<tr><td>Biten oyunlar: iki tarafın cihaz kimliği ve takma adı, süre, sonuç, hamle sayısı, oyun kaydı (takma adlar ve tarihle PGN), başlama ve bitiş zamanı</td><td>Sunucu veritabanı</td><td>Oyundan 12 ay sonra kendiliğinden silinir (istersen daha önce)</td></tr>
+<tr><td>Engeller: senin cihaz kimliğin, engellenen oyuncunun cihaz kimliği, zaman</td><td>Sunucu veritabanı</td><td>Engeli kaldırana (Ayarlar → Engellenenler) ya da ikinizden birinin kaydı silinene kadar</td></tr>
+<tr><td>Bildirimler: bildirenin ve bildirilenin cihaz kimliği, bildirilenin o oyundaki takma adı, oyun kimliği, neden, zaman</td><td>Sunucu veritabanı</td><td>12 ay sonra kendiliğinden silinir</td></tr>
+<tr><td>Oda kodları ve hızlı eşleşme kuyruğu</td><td>Yalnız sunucunun belleği</td><td>Oyun başlayınca, vazgeçince, 15 dakika kullanılmayınca ya da sunucu yeniden başlayınca silinir</td></tr>
+<tr><td>Veritabanının kopyaları</td><td>Aynı sunucuda günlük yedek</td><td>7 gün, sonra kendiliğinden silinir</td></tr>
+</table></div>
+
+<h2>Bildirimler ve takma ad değişikliği</h2>
+<p>Bildirimleri yalnız geliştirici, sunucunun kendisinde okur; internetten erişilen bir yönetim paneli yoktur. Bir
+oyuncu (son takma ad değişikliğinden beri) üç farklı oyuncu tarafından bildirilirse sunucu takma adını kendiliğinden
+“Oyuncu” ve dört rastgele rakam yapar; uygulama bunu oyuncuya bir sonraki bağlanışta söyler. Oyuncu sonra süzgeçten
+geçen yeni bir ad seçebilir. Bildirimler başka oyunculara gösterilmez.</p>
+
+<h2>IP adresi ve sunucu günlükleri</h2>
+<p>Her internet hizmetinde olduğu gibi sunucu, bağlantının geldiği IP adresini görür. Bunu yalnız bellekte, bir
+adresin açabileceği bağlantı sayısını sınırlamak için (kötüye kullanıma karşı) kullanır; bağlantı kapandıktan sonra bu bilgi
+yaklaşık bir dakika içinde bellekten silinir. IP adresi veritabanına yazılmaz.</p>
+<p>Sunucunun teknik günlüğü (işletim sistemi en çok 7 gün tutar) “oyun başladı” ya da “bağlantı reddedildi” gibi
+olayları, engel ve bildirimleri ilgili cihaz kimlikleriyle kaydeder. Bağlantı reddedildiğinde yalnız kısaltılmış IP adresi yazılır (son
+bölümü atılmış, örneğin <span translate="no">203.0.113.x</span>). Sunucunun önündeki web vekili bu hizmet için erişim
+günlüğü tutmaz; teknik bir hata olursa IP adresini de içerebilen bir hata kaydı yazabilir. Bu hata kayıtları boyutu
+sınırlı, kendiliğinden üzerine yazılan bir günlüğe gider.</p>
+
+<h2>Hizmet sağlayıcılar</h2>
+<ul>
+  <li><strong>Hostinger</strong>, oyun sunucusunun ve veritabanının çalıştığı sanal sunucuyu kiralar.
+      (<a href="https://www.hostinger.com/legal/privacy-policy">Hostinger gizlilik politikası</a>)</li>
+  <li><strong>Cloudflare</strong>, uygulama ile sunucu arasındaki şifreli bağlantıyı taşır ve sunucuyu saldırılara
+      karşı korur; bunun için IP adresini işlemek zorundadır.
+      (<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare gizlilik politikası</a>)</li>
+</ul>
+<p>Yasal zorunluluk dışında verilerini başka kimseye vermeyiz.</p>
+
+<h2>Oyun paylaşma</h2>
+<p>“Paylaş” ya da “PGN dosyası”na dokunursan uygulama tahta resmini ve oyun kaydını cihazında hazırlar, Android’in
+paylaşım menüsünde seçtiğin uygulamaya verir. Bu durumda bize bir şey gelmez.</p>
+
+<h2>Verilerini silme</h2>
+<ul>
+  <li>Cihazında: Geçmiş’ten oyun sil, uygulamanın verilerini temizle ya da uygulamayı kaldır.</li>
+  <li>Sunucuda: <a href="mailto:zeynelgun@gmail.com">zeynelgun@gmail.com</a> adresine takma adını ve
+      biliyorsan çevrimiçi oyunlarının tarihlerini ve rakiplerinin takma adlarını yaz. Eşleşen oyuncu kaydını ve oyunları
+      30 gün içinde siler, bitince haber veririz. Hesap olmadığı ve takma adlar benzersiz olmadığı için doğru kayıtları
+      bulmak üzere ek bilgi isteyebiliriz.</li>
+</ul>
+
+<h2>Çocuklar</h2>
+<p>Uygulama 13 yaş ve üstü içindir. 13 yaşın altındaki çocuklara yönelik değildir ve onlardan bilerek veri toplamayız.
+13 yaşından küçük bir çocuğun çevrimiçi oynadığını düşünüyorsan bize yaz, verileri sileriz.</p>
+
+<h2>Güvenlik</h2>
+<p>Bütün çevrimiçi trafik şifrelidir. Sunucu gizli anahtarın yalnız parmak izini saklar, kısıtlı yetkilerle çalışır ve
+yalnız Cloudflare üzerinden erişilebilir.</p>
+
+<h2>Değişiklikler</h2>
+<p>Bu politika değişirse yeni hali yeni tarihle bu sayfada yayımlanır.</p>
+</section>
+</main>
+</body>
+</html>
